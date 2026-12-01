@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala 5x2 – Equipes de Campo e Interna (modelo para sorteio)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Escala 5x2 – Equipes de Campo e Interna (modelo para sorteio)</h1>
+<div class="sub">Rodízio de folgas consecutivas, com sorteio a cada mês &nbsp;|&nbsp; Criação: <b contenteditable>by Rafael Alencar</b></div>
+
+<div id="sorteio" class="noprint">
+<h2>Sorteio da escala</h2>
+<div class="sub">Escreva os nomes e toque em <b>Sortear</b>. As letras e a escala são preenchidas automaticamente. A única regra: a <b>Equipe Fusão 1</b> e a <b>Equipe Fusão 2</b> nunca folgam no mesmo dia.</div>
+<div id="campos"></div>
+<div class="acoes">
+<button type="button" class="principal" id="btSortear">Sortear</button>
+<button type="button" id="btPdf">Imprimir / Salvar PDF</button>
+<button type="button" id="btLimpar">Limpar sorteio</button>
+</div>
+<div id="aviso" role="status"></div>
+</div>
+<div id="resultado"></div>
+<div class="box">
+<b>Como funciona:</b>
+<ul>
+<li><b>Carros:</b> as folgas são sempre 2 dias seguidos e dentro da mesma semana (segunda a domingo). São 5 equipes, de A a E. Os fins de semana são <b>intercalados</b>: as equipes A e C folgam no sábado/domingo nas semanas 1 e 3, e as equipes B, D e E nas semanas 2 e 4, então nenhuma equipe folga dois fins de semana seguidos dentro do ciclo de 4 semanas. As equipes A e B nunca folgam no mesmo dia (nem C e D). A quantidade de equipes trabalhando em cada dia varia conforme a semana e aparece na linha amarela de cada tabela.</li>
+<li><b>Equipe E:</b> semana 1 folga segunda/terça, semana 2 sábado/domingo, semana 3 quinta/sexta e semana 4 sábado/domingo.</li>
+<li><b>Motos:</b> a Moto A e a Moto B nunca folgam no mesmo dia, então sempre há uma moto rodando.</li>
+<li><b>Suporte e financeiro:</b> as 3 pessoas de cada setor (letras A, B e C) rodiziam a folga a cada semana (sábado/domingo, terça/quarta, quinta/sexta). <b>Segunda-feira trabalham os 3</b> e nos demais dias trabalham 2, nunca menos. Mais que isso não é possível, porque cada pessoa precisa de 2 folgas por semana.</li>
+</ul>
+</div>
+<div class="box-verde box">
+<b>Como usar com sorteio:</b>
+<ul>
+<li>No painel <b>Sorteio da escala</b>, escreva até 3 pessoas por equipe de carro. Nos demais setores, um nome por campo.</li>
+<li>Toque em <b>Sortear</b>: as letras são distribuídas dentro de cada setor e os nomes aparecem na escala.</li>
+<li>A <b>Equipe Fusão 1</b> e a <b>Equipe Fusão 2</b> (carros de INFRAESTRUTURA – FUSÃO) nunca recebem letras com folga no mesmo dia.</li>
+</ul>
+</div>
+<div class="box-alerta box noprint">
+<b>Atenção (não sai na impressão):</b> (1) no campo, na troca de folga de algumas semanas as equipes de carro chegam a 10 dias seguidos de trabalho (a portaria do MTE fala em no máximo 6), e as motos ainda alternam entre qua–dom e seg–sex (10 dias seguidos); (2) no suporte e no financeiro, na troca de folga de algumas semanas a pessoa também chega a 7 dias seguidos. Confirme com o RH, o jurídico ou o sindicato antes de adotar.
+</div>
+<div class="box noprint">
+<b>Para editar:</b> digite os nomes no painel do sorteio. Clique em uma célula verde/vermelha para alternar entre <b>T</b> (trabalha) e <b>F</b> (folga). A linha amarela mostra quantos trabalham no dia. Salve com Ctrl+S ou imprima/gere PDF pelo navegador.
+</div>
+<div class="leg"><span class="leg-trabalha">T = Trabalha</span><span class="leg-folga">F = Folga</span></div>
+
+<div class="box-verde box noprint">
+<b>Organização por mês (4 ou 5 semanas):</b>
+<div class="linha">Semanas no mês: <select id="nsem"><option value="4">4 semanas</option><option value="5">5 semanas</option></select>
+</div>
+<div class="linha">Todo mês começa na semana 1, com novo sorteio. Em mês de 5 semanas, a 5ª repete a 1ª.</div>
+<div class="nota">Ao trocar as opções a tabela é refeita e as edições manuais feitas nas células são perdidas.</div>
+</div>
+<div id="semanas"></div>
+<div id="quadro"></div>
+<div class="espaco-topo ex"><b>Lógica dos rodízios:</b> cada grupo tem o seu rodízio: as equipes de carro A a E em 4 semanas, as motos em 2 e o suporte e o financeiro em 3. <b>O rodízio não continua no mês seguinte:</b> a cada novo mês é feito um sorteio que define a letra de cada grupo, e a escala começa novamente na semana 1. Em equipes com 3 pessoas, o 3º integrante segue a folga da equipe e cobre a moto nos dias em que um dos motociclistas faltar.<br><br><b>Observação:</b> se o mês tiver 5 semanas, a 5ª semana volta à 1ª, ou seja, repete a mesma escala da semana 1.<br><br><b>Observação:</b> os dois carros de <b>INFRAESTRUTURA (FUSÃO) NÃO PODEM COINCIDIR AS FOLGAS</b> (Equipe Fusão 1 e Equipe Fusão 2). Pares de letras permitidos: A e B, A e D, A e E, B e C, C e D ou C e E.</div>
+<div class="rodape sub"><b>by Rafael Alencar</b></div>
+
+<script src="script.js"></script>
+</body>
+</html>
