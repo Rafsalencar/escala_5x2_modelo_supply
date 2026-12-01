@@ -8,8 +8,15 @@
 </head>
 <body>
 <h1>Escala 5x2 – Equipes de Campo e Interna (modelo para sorteio)</h1>
-<div class="sub">Rodízio de folgas consecutivas, com sorteio a cada mês &nbsp;|&nbsp; Criação: <b contenteditable>by Rafael Alencar</b></div>
+<div class="sub">Rodízio de folgas consecutivas, em ciclo contínuo de segunda a domingo &nbsp;|&nbsp; Criação: <b contenteditable>by Rafael Alencar</b></div>
 
+<div class="box-verde box noprint">
+<b>Escolha o mês e o ano:</b>
+<div class="seletores"><button type="button" id="btAnterior" aria-label="Mês anterior">‹</button><select id="mes" aria-label="Mês"></select><select id="ano" aria-label="Ano"></select><button type="button" id="btProximo" aria-label="Próximo mês">›</button></div>
+<div class="linha"><label>Início do ciclo (segunda-feira da semana 1): <input type="date" id="inicio"></label></div>
+<div class="nota">Outra data é ajustada para a segunda-feira da mesma semana. Ao trocar de mês, as edições manuais feitas nas células são perdidas.</div>
+<details class="linha"><summary>Ver o ano inteiro</summary><div id="anual"></div></details>
+</div>
 <div id="sorteio" class="noprint">
 <h2>Sorteio da escala</h2>
 <div class="sub">Escreva os nomes e toque em <b>Sortear</b>. As letras e a escala são preenchidas automaticamente. A única regra: a <b>Equipe Fusão 1</b> e a <b>Equipe Fusão 2</b> nunca folgam no mesmo dia.</div>
@@ -35,7 +42,7 @@
 <b>Como usar com sorteio:</b>
 <ul>
 <li>No painel <b>Sorteio da escala</b>, escreva até 3 pessoas por equipe de carro. Nos demais setores, um nome por campo.</li>
-<li>Toque em <b>Sortear</b>: as letras são distribuídas dentro de cada setor e os nomes aparecem na escala.</li>
+<li>Escolha o mês e toque em <b>Sortear</b>: o sorteio vale a partir da primeira semana da escala desse mês, até que haja outro. Os meses anteriores não mudam. Para manter as mesmas letras, não é preciso sortear de novo.</li>
 <li>A <b>Equipe Fusão 1</b> e a <b>Equipe Fusão 2</b> (carros de INFRAESTRUTURA – FUSÃO) nunca recebem letras com folga no mesmo dia.</li>
 </ul>
 </div>
@@ -47,16 +54,9 @@
 </div>
 <div class="leg"><span class="leg-trabalha">T = Trabalha</span><span class="leg-folga">F = Folga</span></div>
 
-<div class="box-verde box noprint">
-<b>Organização por mês (4 ou 5 semanas):</b>
-<div class="linha">Semanas no mês: <select id="nsem"><option value="4">4 semanas</option><option value="5">5 semanas</option></select>
-</div>
-<div class="linha">Todo mês começa na semana 1, com novo sorteio. Em mês de 5 semanas, a 5ª repete a 1ª.</div>
-<div class="nota">Ao trocar as opções a tabela é refeita e as edições manuais feitas nas células são perdidas.</div>
-</div>
 <div id="semanas"></div>
 <div id="quadro"></div>
-<div class="espaco-topo ex"><b>Lógica dos rodízios:</b> cada grupo tem o seu rodízio: as equipes de carro A a E em 4 semanas, as motos em 2 e o suporte e o financeiro em 3. <b>O rodízio não continua no mês seguinte:</b> a cada novo mês é feito um sorteio que define a letra de cada grupo, e a escala começa novamente na semana 1. Em equipes com 3 pessoas, o 3º integrante segue a folga da equipe e cobre a moto nos dias em que um dos motociclistas faltar.<br><br><b>Observação:</b> se o mês tiver 5 semanas, a 5ª semana volta à 1ª, ou seja, repete a mesma escala da semana 1.<br><br><b>Observação:</b> os dois carros de <b>INFRAESTRUTURA (FUSÃO) NÃO PODEM COINCIDIR AS FOLGAS</b> (Equipe Fusão 1 e Equipe Fusão 2). Pares de letras permitidos: A e B, A e D, A e E, B e C, C e D ou C e E.</div>
+<div class="espaco-topo ex"><b>Lógica dos rodízios:</b> cada grupo tem o seu rodízio: as equipes de carro A a E em 4 semanas, as motos em 2 e o suporte e o financeiro em 3. <b>O ciclo é contínuo:</b> cada semana vai de segunda a domingo e o rodízio segue de um mês para o outro e de um ano para o outro, sem reiniciar. A semana pertence ao mês em que cai a quinta-feira, por isso cada escala tem 4 ou 5 semanas completas e pode incluir dias do mês vizinho. Em equipes com 3 pessoas, o 3º integrante segue a folga da equipe e cobre a moto nos dias em que um dos motociclistas faltar.<br><br><b>Observação:</b> a 5ª semana de um mês não repete a 1ª; ela é a semana seguinte do rodízio.<br><br><b>Observação:</b> os dois carros de <b>INFRAESTRUTURA (FUSÃO) NÃO PODEM COINCIDIR AS FOLGAS</b> (Equipe Fusão 1 e Equipe Fusão 2). Pares de letras permitidos: A e B, A e D, A e E, B e C, C e D ou C e E.</div>
 <div class="rodape sub"><b>by Rafael Alencar</b></div>
 
 <script src="script.js"></script>
